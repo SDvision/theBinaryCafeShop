@@ -17,6 +17,9 @@ bin/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
 
+## Secrets for development
+ini.env
+
 ### IntelliJ IDEA ###
 .idea
 *.iws
