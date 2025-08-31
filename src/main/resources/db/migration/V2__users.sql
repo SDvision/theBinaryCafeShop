@@ -1,0 +1,8 @@
+CREATE TABLE users (
+  id           VARCHAR(36)      PRIMARY KEY,
+  name         VARCHAR(80)   NOT NULL,
+  email        VARCHAR(160)  NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role         VARCHAR(20)   NOT NULL DEFAULT 'USER',
+  created_at   TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
