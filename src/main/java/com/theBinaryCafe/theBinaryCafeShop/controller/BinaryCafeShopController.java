@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1/binarycafe")
+@RequestMapping("/test")
 class BinaryCafeShopController {
 
     @Autowired
@@ -26,7 +26,7 @@ class BinaryCafeShopController {
         return "Welcome to The Binary Cafe Shop!";
     }
 
-    @PostMapping("/test/dev-endpoint")
+    @PostMapping("/add-user-with-order")
     public String testDevEndpoint() {
         if (users.existsByEmail("demo@cafe.dev")) return "Demo user already exists";
         User demoDevUser = new User("Demo User", "demo@cafe.dev", "{bcrypt}dummy-hash");
@@ -35,7 +35,7 @@ class BinaryCafeShopController {
         return "OK";
     }
 
-    @GetMapping("/test/get-orders")
+    @GetMapping("/get-orders")
     public String findTestDevOrders() {
         User user = users.findByEmail("demo@cafe.dev").orElseThrow();
         return orders.findByUserIdOrderByCreatedAtDesc(user.getId())
